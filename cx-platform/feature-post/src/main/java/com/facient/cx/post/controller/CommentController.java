@@ -1,0 +1,47 @@
+package com.facient.cx.post.controller;
+
+import com.facient.cx.auth.service.AuthService;
+import com.facient.cx.post.model.dto.CommentDTO;
+import com.facient.cx.post.model.request.CommentRequest;
+import com.facient.cx.post.service.CommentService;
+
+
+import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RequestMapping("/api/comments")
+@RequiredArgsConstructor
+@RestController
+public class CommentController {
+    private static final Logger LOGGER = LoggerFactory.getLogger(CommentController.class);
+
+    private final CommentService commentService;
+    private final AuthService authService;
+
+    @PostMapping
+    public ResponseEntity<CommentDTO> addComment(@RequestBody CommentRequest request) {
+
+        Long userId = authService.getCurrentUserId();
+
+        LOGGER.info("Adding comment by userId={}, postId={}", userId, request.getPostId());
+
+        CommentDTO response = commentService.addComment(userId, request);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{postId}")
+    public ResponseEntity<List<CommentDTO>> getComments(@PathVariable Long postId) {
+
+        LOGGER.info("Fetching comments for postId={}", postId);
+
+        List<CommentDTO> comments = commentService.getComments(postId);
+
+        return ResponseEntity.ok(comments);
+    }
+}

@@ -1,0 +1,12 @@
+package com.facient.cx.post.model.dto;
+
+import lombok.Builder;
+
+import java.time.LocalDateTime;
+
+@Builder
+public record CommentDTO(Long id,
+                         Long userId,
+                         String commentText,
+                         LocalDateTime createdAt) {
+}
