@@ -30,8 +30,9 @@ public class Comment {
     @Column(name = "comment_text")
     private String commentText;
 
-    @Column(name = "parent_comment_id")
-    private Long parentCommentId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_comment_id")
+    private Comment parentComment;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;

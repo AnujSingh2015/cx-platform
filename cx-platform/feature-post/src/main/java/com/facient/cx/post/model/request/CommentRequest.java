@@ -7,7 +7,7 @@ public class CommentRequest {
 
     private Long postId;
 
-    private String commentText;
+    private String content;
 
     private Long parentCommentId;
 }

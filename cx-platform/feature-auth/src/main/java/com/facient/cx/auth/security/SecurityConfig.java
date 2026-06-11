@@ -31,8 +31,6 @@ public class SecurityConfig {
     private final PasswordEncoder passwordEncoder;
 
 
-    // ---------------- SECURITY FILTER CHAIN ----------------
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
@@ -54,7 +52,7 @@ public class SecurityConfig {
 
         return http.build();
     }
-    // ---------------- AUTH PROVIDER ----------------
+
     @Bean
     public AuthenticationProvider authenticationProvider() {
 
@@ -66,14 +64,13 @@ public class SecurityConfig {
         return provider;
     }
 
-    // ---------------- CORS CONFIG (CLEAN SEPARATION) ----------------
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of("http://localhost:4200"));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
 

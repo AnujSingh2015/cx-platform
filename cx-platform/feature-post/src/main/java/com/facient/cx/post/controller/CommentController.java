@@ -3,6 +3,7 @@ package com.facient.cx.post.controller;
 import com.facient.cx.auth.service.AuthService;
 import com.facient.cx.post.model.dto.CommentDTO;
 import com.facient.cx.post.model.request.CommentRequest;
+import com.facient.cx.post.model.request.UpdateCommentRequest;
 import com.facient.cx.post.service.CommentService;
 
 
@@ -28,7 +29,7 @@ public class CommentController {
 
         Long userId = authService.getCurrentUserId();
 
-        LOGGER.info("Adding comment by userId={}, postId={}", userId, request.getPostId());
+        LOGGER.info("Adding comment by userId={}, postId={} content={} ", userId, request.getPostId(), request.getContent());
 
         CommentDTO response = commentService.addComment(userId, request);
 
@@ -38,10 +39,22 @@ public class CommentController {
     @GetMapping("/{postId}")
     public ResponseEntity<List<CommentDTO>> getComments(@PathVariable Long postId) {
 
-        LOGGER.info("Fetching comments for postId={}", postId);
+        LOGGER.info("Fetching all comments for postId = {}", postId);
 
         List<CommentDTO> comments = commentService.getComments(postId);
 
         return ResponseEntity.ok(comments);
+    }
+
+    @PatchMapping("/{commentId}")
+    public ResponseEntity<CommentDTO> updateComment(
+            @PathVariable Long commentId,
+            @RequestBody UpdateCommentRequest request) {
+        Long currentUserId = authService.getCurrentUserId();
+
+        return ResponseEntity.ok(
+                commentService.updateComment(
+                        commentId,
+                        request, currentUserId));
     }
 }

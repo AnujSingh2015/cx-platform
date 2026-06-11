@@ -46,4 +46,11 @@ public class GlobalExceptionHandler {
             super(AppConstants.USER_NOT_FOUND + username);
         }
     }
+
+    public static class AccessDeniedException extends RuntimeException {
+        public AccessDeniedException(String msg) {
+
+            super(msg);
+        }
+    }
 }

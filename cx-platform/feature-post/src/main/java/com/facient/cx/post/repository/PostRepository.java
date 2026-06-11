@@ -19,5 +19,9 @@ public interface PostRepository
     @Query("update Post p set p.likeCount = p.likeCount + 1 where p.id = :postId")
     void incrementLikeCount(Long postId);
 
+    @Modifying
+    @Query("update Post p set p.commentCount = p.commentCount + 1 where p.id = :postId")
+    void incrementCommentCount(Long postId);
+
     Page<Post> findAllByOrderByCreatedAtDesc(Pageable pageable);
 }
